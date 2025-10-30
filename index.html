@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google 3.0 da Beatriz</title>
+<style>
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #0b0c2a, #1b1f4b);
+  color: #fff;
+  text-align: center;
+  padding: 30px;
+}
+
+h1 { color: #FFD700; margin-bottom: 20px; }
+
+#search-container {
+  margin-top: 20px;
+}
+
+#query {
+  width: 320px;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+}
+
+#search-btn {
+  padding: 12px 24px;
+  margin-left: 10px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background-color: #FFD700;
+  color: #000;
+  cursor: pointer;
+}
+
+#suggestions {
+  margin-top: 25px;
+  text-align: left;
+  display: inline-block;
+}
+
+.suggestion {
+  background-color: #1b1f4b;
+  display: block;
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.suggestion:hover {
+  background-color: #333566;
+}
+
+#answer {
+  margin-top: 35px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #FFD700;
+  min-height: 80px;
+}
+
+#final-card {
+  margin-top: 50px;
+  padding: 25px;
+  background-color: #1b1f4b;
+  border: 3px solid #FFD700;
+  border-radius: 20px;
+  display: none;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+#final-card.show {
+  display: block;
+  opacity: 1;
+}
+
+#final-card h2 { color: #FF69B4; margin-bottom: 15px; }
+#final-card p { color: #fff; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h1>Google 3.0 da Beatriz</h1>
+
+<div id="search-container">
+  <input type="text" id="query" placeholder="Digite a pergunta em terceira pessoa...">
+  <button id="search-btn">Pesquisar 🔍</button>
+</div>
+
+<div id="suggestions">
+  <strong>Dicas de perguntas para Beatriz:</strong>
+  <div class="suggestion">1️⃣ Quais talentos Beatriz possui?</div>
+  <div class="suggestion">2️⃣ Qual é a cor favorita de Beatriz?</div>
+  <div class="suggestion">3️⃣ O que Beatriz mais ama?</div>
+  <div class="suggestion">4️⃣ Quais instrumentos Beatriz toca?</div>
+  <div class="suggestion">5️⃣ Como Beatriz é especial?</div>
+  <div class="suggestion">6️⃣ Qual música representa Beatriz?</div>
+</div>
+
+<div id="answer"></div>
+
+<div id="final-card">
+  <h2>Feliz Aniversário, Beatriz! 🎉</h2>
+  <p>"Sim, me leva pra sempre, Beatriz<br>
+  Me ensina a não andar com os pés no chão<br>
+  Para sempre é sempre por um triz<br>
+  Aí, diz quantos desastres tem na minha mão<br>
+  Diz se é perigoso a gente ser feliz"</p>
+  <p>— seu lindo e maravilhoso, teteu 💛</p>
+</div>
+
+<script>
+const suggestions = document.querySelectorAll('.suggestion');
+const searchBtn = document.getElementById('search-btn');
+const queryInput = document.getElementById('query');
+const answerDiv = document.getElementById('answer');
+const finalCard = document.getElementById('final-card');
+
+const responses = {
+  "Quais talentos Beatriz possui?":
+    "Após extensas análises neuropsicológicas, conclui-se que Beatriz apresenta alta proficiência em ukulele, violão e canto, com habilidades capazes de sincronizar corações em frequências harmônicas elevadas.",
+  "Qual é a cor favorita de Beatriz?":
+    "Análises cromáticas do espectro pessoal de Beatriz indicam predomínio de tons que refletem sua elegância natural e profundo senso estético, capazes de iluminar qualquer ambiente.",
+  "O que Beatriz mais ama?":
+    "Após extensas análises emocionais e de vínculos afetivos, conclui-se que Beatriz demonstra profundo amor por seus familiares diretos, sua irmã distante, os pais, suas gatinhas Bambi e Loki, pelo seu admirador Teteu, e pelas melodias harmoniosas de AnaVitoria, todas interações capazes de gerar respostas de alegria e ativação positiva em seu sistema neuroemocional.",
+  "Quais instrumentos Beatriz toca?":
+    "Estudos longitudinais da musicalidade revelam que Beatriz domina ukulele e violão, com capacidade para gerar melodias que provocam emoções elevadas nos ouvintes.",
+  "Como Beatriz é especial?":
+    "Após meticulosa avaliação de sua presença no universo, conclui-se que Beatriz possui uma combinação única de inteligência, empatia e beleza, capaz de influenciar positivamente qualquer sistema ao redor.",
+  "Qual música representa Beatriz?":
+    "Análise acústica e emocional sugere que 'Lisboa' da AnaVitoria reflete a harmonia intrínseca de Beatriz, tocando simultaneamente mente e coração."
+};
+
+// Função de pesquisa
+function search() {
+  const q = queryInput.value.trim();
+  if(responses[q]){
+    answerDiv.innerHTML = responses[q];
+    if(q === "O que Beatriz mais ama?" || q === "Qual música representa Beatriz?"){
+      setTimeout(()=>{ finalCard.classList.add('show'); }, 1500);
+    }
+  } else {
+    answerDiv.innerHTML = "Dados insuficientes para análise científica. Por favor, pergunte sobre Beatriz com precisão.";
+  }
+}
+
+// Eventos
+searchBtn.addEventListener('click', search);
+queryInput.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') search();
+});
+
+suggestions.forEach(s => {
+  s.addEventListener('click', () => {
+    queryInput.value = s.textContent.replace(/^\d+️⃣\s/, '');
+    search();
+  });
+});
+</script>
+
+</body>
+</html>
